@@ -7,7 +7,8 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class Tab1Page {
-
+  // Define the data variable
+  public myQrCodeData: string = 'authorization';
   constructor() {}
 
 }

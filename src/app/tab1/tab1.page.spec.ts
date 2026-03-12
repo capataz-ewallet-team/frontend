@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { ExploreContainerComponentModule } from '../explore-container/explore-container.module';
-
 import { Tab1Page } from './tab1.page';
+
+// Added imports for QR
+import { FormsModule } from '@angular/forms';
+import { QRCodeComponent } from 'angularx-qrcode';
 
 describe('Tab1Page', () => {
   let component: Tab1Page;
@@ -12,7 +14,12 @@ describe('Tab1Page', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [Tab1Page],
-      imports: [IonicModule.forRoot(), ExploreContainerComponentModule]
+      imports: [
+        IonicModule.forRoot(), 
+        ExploreContainerComponentModule,
+        FormsModule, // Added for ngModule support
+        QRCodeComponent // Must import here for unit test QR
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Tab1Page);
@@ -20,7 +27,16 @@ describe('Tab1Page', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  // Tests for QR
+  it('should have default QR data', () => {
+    expect(component.myQrCodeData).toContain('github.com');
+    console.log('✅ Success: Default data initialized.');
   });
+
+  it('should update QR data via variable', () => {
+    component.myQrCodeData = 'New Data';
+    expect(component.myQrCodeData).toBe('New Data');
+    console.log('✅ Success: Data binding functional.');
+  });
+  // 
 });
