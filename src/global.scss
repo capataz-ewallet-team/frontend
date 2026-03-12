@@ -35,3 +35,28 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --ion-font-family: 'Montserrat', sans-serif;
+  
+  // Primary backgrounds
+  --ion-background-color: #1b1b1b;
+  --ion-text-color: #f7f7f7;
+
+  // Custom colors for UI
+  --card-bg: #494949;
+  --border-light: #dbdbdb;
+  --btn-grey: #e3e3e3;
+}
+
+ion-toolbar {
+  --background: #1b1b1b;
+  --color: #f7f7f7;
+  --border-style: none;
+}
+
+ion-back-button {
+  --color: var(--btn-grey);
+}
